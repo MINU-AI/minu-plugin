@@ -26,9 +26,14 @@ ChatGPT opens when connecting). The test account belongs to one
 organization that holds enough balance for every case below several times
 over.
 
-Minu's console signs in with a code sent by email, or with Google.
-OpenAI asks for a reviewer account that needs neither an emailed code nor
-MFA. **This is not solved yet**; see "Before submitting".
+Minu's console signs in with a code sent by email, or with Google; there
+is no password. The portal's review form (step 2, "Reviewer credentials")
+offers two methods. "Username and password" does not fit. "Magic link or
+email code" does: the form shows the address OpenAI's reviewers read, and
+asks that an account for that address exists, or is invited to a demo
+workspace, before submitting. So: create a Minu organization for the
+review, fund it, and invite the address the form shows as a developer.
+Copy the address from the form itself, not from anywhere else.
 
 ## Tool annotations and why
 
@@ -157,13 +162,19 @@ a step.
 
 ## Before submitting
 
-- [ ] Server deployed with `MCP_ENABLED=true`; `ops mcp-smoke` passes
-      against production.
-- [ ] `OPENAI_APPS_CHALLENGE` set and the API containers restarted.
-- [ ] **Reviewer sign-in.** The console signs in by emailed code or Google
-      only. Decide how the reviewer account signs in without an emailed
-      code (for example a fixed code for that one account), build it, and
-      check it on the consent page.
+- [x] Server deployed with `MCP_ENABLED=true`; `ops mcp-smoke` passes
+      against production (2026-12-03).
+- [x] Archive uploaded as a draft, version 0.1.0 (2026-12-03). The
+      portal's automated check refused a description that mentions prices
+      ("Remove pricing, subscription offers, and temporary promotions from
+      the description"); the listing text no longer does.
+- [ ] **Connect** on the draft's MCPs tab, signed in to Minu as the
+      account whose organization the scan may use. The tools are scanned
+      after that.
+- [ ] `OPENAI_APPS_CHALLENGE` set to the portal's token and the API
+      containers restarted; the MCPs tab shows the domain verified.
+- [ ] **Reviewer sign-in.** Review organization created and funded, and
+      the reviewers' address invited to it (see "Reviewer access").
 - [ ] **Prices in ChatGPT.** Read OpenAI's current rules on apps that state
       prices and charge a balance held elsewhere; the commerce declaration
       in `plugin.json` describes what the app does today.

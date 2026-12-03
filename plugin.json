@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "minu",
   "version": "0.1.0",
-  "description": "Generate images, video and music from a conversation with the models on Minu: find a model, see the price before anything is made, and get the result in the chat. Charged to the prepaid balance of your Minu organization, at the API prices.",
+  "description": "Generate images, video and music from a conversation with the models on Minu: find a model, agree on what will be made, and get the result in the chat. Uses the balance of your Minu organization.",
   "author": {
     "name": "Minu",
     "email": "support@minu.ai",
@@ -23,7 +23,7 @@
       "interface": {
         "displayName": "Minu",
         "shortDescription": "AI images, video and music",
-        "longDescription": "Minu gives ChatGPT one account for many image, video and music models.\n\nSay what you want to make. The assistant looks through the models on Minu, reads what each one takes and what it costs, and tells you the price before anything is made. When you agree, the image appears in the conversation, and a video or a song plays there a few minutes later, each with what it cost.\n\nYou can start from a picture of your own: choose it from your device in the Minu card, or give a public link. Clips can be joined into one video, and a song or a voice can be put on a video.\n\nYou sign in with your Minu account and choose the organization the connection acts for. Results are charged to the prepaid balance that organization already holds, at the same prices as the Minu API; a result that fails is not charged. The same generations appear in the Minu console, and you can disconnect there at any time.",
+        "longDescription": "Minu gives ChatGPT one account for many image, video and music models.\n\nSay what you want to make. The assistant looks through the models on Minu, reads what each one takes, and tells you what it is about to make before anything is made. When you agree, the image appears in the conversation, and a video or a song plays there a few minutes later.\n\nYou can start from a picture of your own: choose it from your device in the Minu card, or give a public link. Clips can be joined into one video, and a song or a voice can be put on a video.\n\nYou sign in with your Minu account and choose the organization the connection acts for. Generating uses the balance that organization already holds, and nothing can be bought through the plugin. The same generations appear in the Minu console, and you can disconnect there at any time.",
         "developerName": "MINU PTE. LTD.",
         "category": "Creativity",
         "capabilities": [
@@ -37,7 +37,7 @@
         "termsOfServiceURL": "https://minu.ai/legal/terms",
         "supportURL": "https://minu.ai/docs/mcp",
         "defaultPrompt": [
-          "Which Minu model is the cheapest for a 16:9 product photo? Tell me the price first",
+          "Which Minu models can make a 16:9 product photo? Show me what each one needs",
           "Make a poster for a jazz night, then turn it into an eight-second video",
           "Show my recent Minu generations and my balance"
         ],
