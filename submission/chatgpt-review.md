@@ -35,6 +35,12 @@ workspace, before submitting. So: create a Minu organization for the
 review, fund it, and invite the address the form shows as a developer.
 Copy the address from the form itself, not from anywhere else.
 
+The scan of the MCP server also reads the server's `instructions`. It
+flags a sentence that describes something the assistant can do which is
+not a tool of its own ("These server instructions appear to execute
+operations that are not individually exposed"): keep the instructions to
+the tools, and describe models where models are searched.
+
 ## Tool annotations and why
 
 | Tool | readOnly | destructive | openWorld | Justification |
@@ -168,13 +174,13 @@ a step.
       portal's automated check refused a description that mentions prices
       ("Remove pricing, subscription offers, and temporary promotions from
       the description"); the listing text no longer does.
-- [ ] **Connect** on the draft's MCPs tab, signed in to Minu as the
-      account whose organization the scan may use. The tools are scanned
-      after that.
-- [ ] `OPENAI_APPS_CHALLENGE` set to the portal's token and the API
+- [x] **Connect** on the draft's MCPs tab (2026-12-03, as Minu's test
+      workspace): authorized, 11 tools scanned.
+- [x] `OPENAI_APPS_CHALLENGE` set to the portal's token and the API
       containers restarted; the MCPs tab shows the domain verified.
-- [ ] **Reviewer sign-in.** Review organization created and funded, and
-      the reviewers' address invited to it (see "Reviewer access").
+- [x] **Reviewer sign-in.** "Magic link or email code": the reviewers'
+      address is a developer of Minu's test workspace, and the form's
+      step 2 is saved with the login URL, the workspace and the steps.
 - [ ] **Prices in ChatGPT.** Read OpenAI's current rules on apps that state
       prices and charge a balance held elsewhere; the commerce declaration
       in `plugin.json` describes what the app does today.
