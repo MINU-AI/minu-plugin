@@ -1,0 +1,24 @@
+{
+  "name": "minu",
+  "displayName": "Minu",
+  "version": "0.1.0",
+  "description": "Generate images, video and music from a conversation with the models on Minu: find a model, see the price before anything is made, and get the result in the chat. Charged to the prepaid balance of your Minu organization, at the API prices.",
+  "icon": "./assets/logo.png",
+  "author": {
+    "name": "Minu",
+    "url": "https://minu.ai"
+  },
+  "homepage": "https://minu.ai/mcp",
+  "repository": "https://github.com/MINU-AI/minu-plugin",
+  "privacyPolicyUrl": "https://minu.ai/legal/privacy",
+  "license": "MIT",
+  "keywords": [
+    "minu",
+    "image-generation",
+    "video-generation",
+    "music-generation",
+    "ai-models",
+    "mcp",
+    "agent-skills"
+  ]
+}

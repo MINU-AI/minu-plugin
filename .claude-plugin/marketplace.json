@@ -1,0 +1,16 @@
+{
+  "name": "minu",
+  "description": "The official Minu plugin: the Minu connector plus skills for product photos, short video ads and songs.",
+  "owner": {
+    "name": "Minu",
+    "url": "https://minu.ai"
+  },
+  "plugins": [
+    {
+      "name": "minu",
+      "displayName": "Minu",
+      "source": "./",
+      "description": "Generate images, video and music with the models on Minu."
+    }
+  ]
+}

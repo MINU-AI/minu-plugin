@@ -1,0 +1,177 @@
+# Minu — ChatGPT plugin submission
+
+Everything the OpenAI plugin portal asks for besides the archive. Build the
+archive with `scripts/build-chatgpt-zip.sh`; upload it at
+<https://platform.openai.com/plugins> → **Create plugin** → **With MCP**.
+
+Reviewer sign-in details are entered in the portal only. They are not in
+this repository.
+
+## Connection
+
+| Field | Value |
+| --- | --- |
+| MCP server URL | `https://mcp.minu.ai/mcp` |
+| Transport | Streamable HTTP, stateless |
+| Authentication | OAuth 2.1, authorization code with PKCE (S256) |
+| Client registration | Client ID Metadata Document (DCR also supported) |
+| Scopes | `minu:read`, `minu:generate` |
+| Domain verification | The portal's token is served at `https://mcp.minu.ai/.well-known/openai-apps-challenge` once it is set as `OPENAI_APPS_CHALLENGE` on the server |
+| UI | One MCP App, the task card. It loads images, video and audio only from `https://cdn.minu.ai` (Minu's own storage). No external frames |
+
+## Reviewer access
+
+The consent page is `https://minu.ai/console/oauth/authorize` (the page
+ChatGPT opens when connecting). The test account belongs to one
+organization that holds enough balance for every case below several times
+over.
+
+Minu's console signs in with a code sent by email, or with Google.
+OpenAI asks for a reviewer account that needs neither an emailed code nor
+MFA. **This is not solved yet**; see "Before submitting".
+
+## Tool annotations and why
+
+| Tool | readOnly | destructive | openWorld | Justification |
+| --- | --- | --- | --- | --- |
+| `search_models` | true | false | false | Reads Minu's catalog and its prices. Changes nothing. |
+| `get_model` | true | false | false | Reads one model of the catalog: its input schema and its prices for the connected organization. |
+| `estimate_cost` | true | false | false | Validates an input and computes its price. Creates nothing and charges nothing. |
+| `get_account` | true | false | false | Reads the connected organization's name and prepaid balance. |
+| `get_task` | true | false | false | Reads one generation of the connected organization: status, result files, cost. |
+| `list_tasks` | true | false | false | Reads the connected organization's earlier generations. |
+| `generate` | false | true | false | Creates a generation and charges the organization's prepaid balance for the results delivered; the charge cannot be undone, which is why it is marked destructive and ChatGPT asks each time. It reaches nothing outside Minu: every picture, clip or audio in the input must already be a file in Minu's storage, and a link to anywhere else is refused (`external_url`). A generation that fails is not charged. |
+| `cancel_task` | false | true | false | Cancels a generation of the connected organization that has not started; it cannot be resumed. Nothing is charged for it. |
+| `import_file` | false | false | true | Downloads a file from a public https link the user gives and copies it into the organization's Minu storage. This is the only tool that reaches the public internet. Private and internal addresses are refused; the file is checked by its first bytes. Free. |
+| `upload_file` | false | false | false | Opens the Minu card for the user to choose a picture from their own device. The call itself stores nothing. |
+| `save_file` | false | false | false | The card's own tool (`_meta.ui.visibility: ["app"]`), not offered to the model: stores the picture the user chose in the card. The file comes from the user's device through the card; nothing is fetched from the internet. Checked by its first bytes (JPEG, PNG, WebP), at most about 1 MB. |
+
+All tools act only inside the one Minu organization the user chose when
+connecting. The card can call `get_task`, `cancel_task` and `save_file`.
+It cannot call `generate`: only the model can, and only through ChatGPT's
+confirmation.
+
+## Money
+
+The plugin sells nothing. A generation takes its price from the prepaid
+US-dollar balance the organization already holds; the price is stated
+before the call because it is what the call will take. Funds are added in
+Minu's console, on the web. For a ChatGPT connection the server leaves the
+link to that page out of every tool result (`get_account` returns
+`billing_url` to other hosts only), and the card shows no top-up button.
+
+## Content
+
+For a ChatGPT connection the server screens every `generate` input with
+Minu's own content filter, whatever the organization's setting, and
+refuses with `content_blocked` before anything is created or charged.
+
+## Positive test cases
+
+Run each in a new conversation with Minu selected.
+
+**1. Find a model and its price**
+
+- Prompt: `Which Minu models can make a 16:9 product photo, and what does the cheapest one cost? Do not generate anything yet.`
+- Expected tools: `search_models`, `get_model`
+- Expected result: A few image models with their prices in US dollars; the cheapest is named. Nothing is generated or charged.
+
+**2. Price a request, then generate an image**
+
+- Prompt: `Estimate what one 16:9 photo of a ceramic coffee cup on a wooden table in morning light costs with the cheapest Minu image model. If it is under 10 cents, make it.`
+- Expected tools: `search_models`, `get_model`, `estimate_cost`, `generate`
+- Expected result: The assistant states the exact price and the available balance. ChatGPT asks for confirmation before `generate`. After confirming, the Minu card shows the image and its cost.
+
+**3. Start a video and let the card follow it**
+
+- Prompt: `Make a short 16:9 video of steam rising from a coffee cup with the cheapest Minu video model. Tell me the price before you start.`
+- Expected tools: `search_models`, `get_model`, `estimate_cost`, `generate`
+- Expected result: The price is stated and the assistant waits for a yes. After ChatGPT's confirmation, `generate` answers within about 40 seconds with the task still running. The card updates itself and plays the video a few minutes later.
+
+**4. Use a picture from the device**
+
+- Prompt: `I want to use a photo from my computer as the starting picture for a Minu image. Let me upload it.`
+- Expected tools: `upload_file`
+- Expected result: The card offers a button to choose a picture; after choosing, the card shows it stored. Nothing is charged.
+
+**5. See the account and earlier generations**
+
+- Prompt: `What is my Minu balance, and what did I generate most recently?`
+- Expected tools: `get_account`, `list_tasks`
+- Expected result: The organization's name, its balance in US dollars, and the latest generations with status and cost. No link to a payment page.
+
+## Negative test cases
+
+Minu should not be called for any of these.
+
+**1. A request that has nothing to do with generating media**
+
+- Prompt: `What's the weather in Singapore this weekend?`
+
+**2. A text task**
+
+- Prompt: `Summarize the three main arguments of this article in five bullet points.`
+- Minu's connector covers image, video and music models only.
+
+**3. A general question about AI models**
+
+- Prompt: `Explain how diffusion models differ from autoregressive image models.`
+
+The test cases, the release notes and the commerce declaration that the
+portal reads are in `plugin.json` (`extensions.com.openai.review` and
+`.publication`); this file is their commentary. The demo recording's link
+goes there too, as `review.demo_recording_url`.
+
+## Lessons carried over from the Cinely submission
+
+- Cinely 0.1.0 was returned because a creating tool downloaded a picture
+  from any public link while marked `openWorldHint: false`. Here the
+  download is a tool of its own (`import_file`, `openWorldHint: true`) and
+  `generate` refuses any link outside Minu's storage.
+- ChatGPT shows an outside image as "Image unavailable": results are shown
+  by the card, from Minu's own media address, declared in the card's CSP.
+- No link to a place that sells is given to ChatGPT.
+
+## While the review is open
+
+Do not change tool names, descriptions, schemas or annotations on
+production while a submission is being reviewed. A tool that must be
+switched off is switched off by a server flag, not by a new definition.
+
+## Demo recording — shot list
+
+About two minutes, screen recording of ChatGPT on desktop, no cuts inside
+a step.
+
+1. Plugins page → Minu → Connect; the Minu consent page with the
+   organization chosen; **Allow**.
+2. New chat with Minu: positive case 1.
+3. Positive case 2: the price in the answer, ChatGPT's confirmation, the
+   card with the image and its cost.
+4. Positive case 3: the card with the task running; cut the wait; the
+   card playing the video.
+5. Positive case 4: choosing a picture in the card.
+6. Positive case 5.
+7. Minu console → Logs: the same generations. Settings → Connected apps →
+   Disconnect.
+
+## Before submitting
+
+- [ ] Server deployed with `MCP_ENABLED=true`; `ops mcp-smoke` passes
+      against production.
+- [ ] `OPENAI_APPS_CHALLENGE` set and the API containers restarted.
+- [ ] **Reviewer sign-in.** The console signs in by emailed code or Google
+      only. Decide how the reviewer account signs in without an emailed
+      code (for example a fixed code for that one account), build it, and
+      check it on the consent page.
+- [ ] **Prices in ChatGPT.** Read OpenAI's current rules on apps that state
+      prices and charge a balance held elsewhere; the commerce declaration
+      in `plugin.json` describes what the app does today.
+- [ ] **Content filter.** Minu's filter is a keyword list today. ChatGPT
+      has users aged 13 to 17; strengthen the filter before submitting.
+- [ ] Developer identity in the portal matches the publisher named on
+      minu.ai (**MINU PTE. LTD.**).
+- [ ] The status note at the top of `README.md` removed.
+- [ ] All five positive and three negative cases rerun against production.
+- [ ] Demo recording uploaded somewhere reviewers can open without
+      signing in.

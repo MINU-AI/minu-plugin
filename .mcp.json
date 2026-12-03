@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "minu": {
+      "type": "http",
+      "url": "https://mcp.minu.ai/mcp"
+    }
+  }
+}

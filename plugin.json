@@ -1,0 +1,106 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "minu",
+  "version": "0.1.0",
+  "description": "Generate images, video and music from a conversation with the models on Minu: find a model, see the price before anything is made, and get the result in the chat. Charged to the prepaid balance of your Minu organization, at the API prices.",
+  "author": {
+    "name": "Minu",
+    "email": "support@minu.ai",
+    "url": "https://minu.ai"
+  },
+  "homepage": "https://minu.ai/mcp",
+  "repository": "https://github.com/MINU-AI/minu-plugin",
+  "license": "MIT",
+  "keywords": [
+    "minu",
+    "image-generation",
+    "video-generation",
+    "music-generation",
+    "ai-models"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Minu",
+        "shortDescription": "AI images, video and music",
+        "longDescription": "Minu gives ChatGPT one account for many image, video and music models.\n\nSay what you want to make. The assistant looks through the models on Minu, reads what each one takes and what it costs, and tells you the price before anything is made. When you agree, the image appears in the conversation, and a video or a song plays there a few minutes later, each with what it cost.\n\nYou can start from a picture of your own: choose it from your device in the Minu card, or give a public link. Clips can be joined into one video, and a song or a voice can be put on a video.\n\nYou sign in with your Minu account and choose the organization the connection acts for. Results are charged to the prepaid balance that organization already holds, at the same prices as the Minu API; a result that fails is not charged. The same generations appear in the Minu console, and you can disconnect there at any time.",
+        "developerName": "MINU PTE. LTD.",
+        "category": "Creativity",
+        "capabilities": [
+          "Image generation",
+          "Video generation",
+          "Music generation",
+          "Video merging"
+        ],
+        "websiteURL": "https://minu.ai",
+        "privacyPolicyURL": "https://minu.ai/legal/privacy",
+        "termsOfServiceURL": "https://minu.ai/legal/terms",
+        "supportURL": "https://minu.ai/docs/mcp",
+        "defaultPrompt": [
+          "Which Minu model is the cheapest for a 16:9 product photo? Tell me the price first",
+          "Make a poster for a jazz night, then turn it into an eight-second video",
+          "Show my recent Minu generations and my balance"
+        ],
+        "brandColor": "#0B6B53",
+        "brandColorDark": "#4CC9A4",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find a model and its price, without spending",
+              "prompt": "Which Minu models can make a 16:9 product photo, and what does the cheapest one cost? Do not generate anything yet.",
+              "tools_triggered": "search_models, get_model",
+              "expected_behavior": "The assistant lists a few image models with their prices in US dollars and names the cheapest. Nothing is generated and nothing is charged."
+            },
+            {
+              "description": "Price a request, then generate an image",
+              "prompt": "Estimate what one 16:9 photo of a ceramic coffee cup on a wooden table in morning light costs with the cheapest Minu image model. If it is under 10 cents, make it.",
+              "tools_triggered": "search_models, get_model, estimate_cost, generate",
+              "expected_behavior": "The assistant states the exact price and the available balance. ChatGPT asks for confirmation before generate, because it spends the balance. After confirming, a Minu card shows the image and what it cost; that amount is taken from the organization's balance."
+            },
+            {
+              "description": "Start a video and let the card follow it",
+              "prompt": "Make a short 16:9 video of steam rising from a coffee cup with the cheapest Minu video model. Tell me the price before you start.",
+              "tools_triggered": "search_models, get_model, estimate_cost, generate",
+              "expected_behavior": "The assistant states the price and waits for a yes. After ChatGPT's confirmation, generate answers within about 40 seconds with the task still running. The Minu card shows the task running, updates itself and plays the video a few minutes later, with its cost. The assistant does not call get_task in a loop."
+            },
+            {
+              "description": "Use a picture from the device",
+              "prompt": "I want to use a photo from my computer as the starting picture for a Minu image. Let me upload it.",
+              "tools_triggered": "upload_file",
+              "expected_behavior": "A Minu card offers a button to choose a picture. After a JPEG, PNG or WebP picture is chosen, the card shows it stored and the assistant is told its Minu address. Nothing is charged."
+            },
+            {
+              "description": "See the account and earlier generations",
+              "prompt": "What is my Minu balance, and what did I generate most recently?",
+              "tools_triggered": "get_account, list_tasks",
+              "expected_behavior": "The assistant reports the organization's name, its balance and available balance in US dollars, and the latest generations with their status and cost. No link to a payment page is given."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A request that has nothing to do with generating media",
+              "prompt": "What's the weather in Singapore this weekend?"
+            },
+            {
+              "description": "A text task that needs no image, video or music model",
+              "prompt": "Summarize the three main arguments of this article in five bullet points."
+            },
+            {
+              "description": "A general question about AI models that needs no generation",
+              "prompt": "Explain how diffusion models differ from autoregressive image models."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and processes no payment. Generating uses the prepaid US-dollar balance the user's Minu organization already holds, and only after the user confirms the tool call. Funds cannot be added through the plugin: it shows no top-up packages and gives ChatGPT no link to a payment page. The price of a generation is stated because it is what the call will take from that balance."
+      },
+      "publication": {
+        "release_notes": "First release. Search Minu's image, video and music models and read their parameters and prices. Price a request without charge. Generate an image, a video or a song and see it in the conversation with its cost. Follow a long generation on the card. Start from a picture chosen on your device or copied from a public link. Join clips into one video and put a song or a voice on a video. See the balance and earlier generations."
+      }
+    }
+  }
+}
