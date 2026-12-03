@@ -166,6 +166,41 @@ a step.
 7. Minu console → Logs: the same generations. Settings → Connected apps →
    Disconnect.
 
+## Additional submission context
+
+The portal's scan of the MCP server reports "appears to execute operations
+that are not individually exposed", sometimes on the server instructions
+and sometimes on `search_models`, `get_model`, `estimate_cost` and
+`generate`. At "Submit for review" it is listed as non-blocking. The owner
+decided on 2026-12-03 to submit as it is and ask for a human review. Paste
+this into "Additional Submission Context":
+
+> About the MCP finding "appears to execute operations that are not
+> individually exposed".
+>
+> Minu is a catalog of image, video and music generation models. The server
+> exposes eleven tools, all listed upfront with input schemas and
+> annotations. Nothing is registered or changed at run time, and no tool
+> runs code, queries or requests that the caller supplies.
+>
+> `generate` does one thing: it starts one generation on Minu, with a model
+> of Minu's own catalog. `model` says which of Minu's models makes the
+> result, the way a size or a style parameter would. `input` holds that
+> model's parameters; the server validates it against the model's published
+> JSON schema (the one `get_model` returns) before anything is charged, and
+> refuses a request that does not match. `search_models`, `get_model` and
+> `estimate_cost` are read-only lookups over the same catalog. The catalog
+> has about twenty models and changes over time, which is why the model is
+> a parameter and not twenty tools.
+>
+> `generate` is the only tool that spends. It is annotated destructive, so
+> ChatGPT asks the user before every call, and it reaches nothing outside
+> Minu: media in the input must already be files in Minu's storage
+> (`import_file` is the one open-world tool).
+>
+> If you prefer one tool per kind of result (image, video, music), we will
+> make that change.
+
 ## Before submitting
 
 - [x] Server deployed with `MCP_ENABLED=true`; `ops mcp-smoke` passes
@@ -191,4 +226,7 @@ a step.
 - [ ] The status note at the top of `README.md` removed.
 - [ ] All five positive and three negative cases rerun against production.
 - [ ] Demo recording uploaded somewhere reviewers can open without
-      signing in.
+      signing in, and its link entered in the form's step 5 ("Video
+      walkthrough URL"). This is the only thing the portal still asks for.
+- [ ] At "Submit for review": the six confirmations ticked by the owner,
+      and the note above pasted into "Additional Submission Context".
