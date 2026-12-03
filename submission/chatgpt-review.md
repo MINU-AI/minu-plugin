@@ -194,7 +194,7 @@ this into "Additional Submission Context":
 > a parameter and not twenty tools.
 >
 > `generate` is the only tool that spends. It is annotated destructive, so
-> ChatGPT asks the user before every call, and it reaches nothing outside
+> ChatGPT can ask the user before a call, and it reaches nothing outside
 > Minu: media in the input must already be files in Minu's storage
 > (`import_file` is the one open-world tool).
 >
@@ -225,8 +225,13 @@ this into "Additional Submission Context":
       minu.ai (**MINU PTE. LTD.**).
 - [ ] The status note at the top of `README.md` removed.
 - [ ] All five positive and three negative cases rerun against production.
-- [ ] Demo recording uploaded somewhere reviewers can open without
-      signing in, and its link entered in the form's step 5 ("Video
-      walkthrough URL"). This is the only thing the portal still asks for.
+- [x] Demo recording (2026-12-03, four minutes, recorded in ChatGPT on
+      the web with Minu added as a custom MCP server and connected to the
+      test workspace): <https://cdn.minu.ai/review/minu-chatgpt-demo-ed29e1fb748c.mp4>.
+      The link is saved in the form's step 5 ("Video walkthrough URL").
+      The file sits outside the keys the retention job knows, so it stays
+      until someone deletes it. In the recording ChatGPT showed its own
+      confirmation for the video and for the upload card, and none for
+      the image, which the user had just approved in words.
 - [ ] At "Submit for review": the six confirmations ticked by the owner,
       and the note above pasted into "Additional Submission Context".
