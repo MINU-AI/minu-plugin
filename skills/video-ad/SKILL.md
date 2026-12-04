@@ -25,6 +25,13 @@ Ask only for what is missing, in one message:
   only described. The picture can be made first with an image model.
 - **Sound**: some models produce sound with the picture, some do not;
   `get_model` says which parameters a model has.
+- **A voice**, if someone speaks and the same person appears in more than
+  one clip: some models take `voices`, a named voice for each person in a
+  reference picture, in the order of the pictures. The schema lists the
+  voices and says what each sounds like. Without it the model picks a
+  voice again for every clip, so a character may not sound the same twice.
+  A voice needs a picture of the person; with none, describe the voice in
+  the prompt instead.
 
 ## 2. Pick a model and say the price
 
