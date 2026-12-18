@@ -7,6 +7,15 @@ archive with `scripts/build-chatgpt-zip.sh`; upload it at
 Reviewer sign-in details are entered in the portal only. They are not in
 this repository.
 
+## Status
+
+Version 0.1.0 was approved by OpenAI on 2026-12-17 and published from the
+portal on 2026-12-18. The listing is
+<https://chatgpt.com/plugins/plugin_asdk_app_6b11398a17ac81918c3c9c478bba6688>,
+named Minu, by MINU PTE. LTD., with the three skills. The rest of this
+file is the record of that submission and the starting point for the next
+version.
+
 ## Connection
 
 | Field | Value |
@@ -143,11 +152,18 @@ goes there too, as `review.demo_recording_url`.
   by the card, from Minu's own media address, declared in the card's CSP.
 - No link to a place that sells is given to ChatGPT.
 
-## While the review is open
+## While a review is open, and after publishing
 
 Do not change tool names, descriptions, schemas or annotations on
 production while a submission is being reviewed. A tool that must be
 switched off is switched off by a server flag, not by a new definition.
+
+The published version carries the tools as the portal scanned them and
+OpenAI approved them. Treat a change to a tool's name, description, schema
+or annotations as a new version: build the archive, upload it, rescan the
+MCP server and submit it for review. Publishing a new version replaces the
+published one. Keep `OPENAI_APPS_CHALLENGE` set on the server: the domain
+verification is read from it.
 
 ## Demo recording — shot list
 
@@ -221,9 +237,11 @@ this into "Additional Submission Context":
       in `plugin.json` describes what the app does today.
 - [ ] **Content filter.** Minu's filter is a keyword list today. ChatGPT
       has users aged 13 to 17; strengthen the filter before submitting.
-- [ ] Developer identity in the portal matches the publisher named on
-      minu.ai (**MINU PTE. LTD.**).
-- [ ] The status note at the top of `README.md` removed.
+- [x] Developer identity in the portal matches the publisher named on
+      minu.ai (**MINU PTE. LTD.**): the published listing says "MINU PTE.
+      LTD." (2026-12-18).
+- [x] The status note at the top of `README.md` removed (2026-12-18, when
+      the listing was published).
 - [ ] All five positive and three negative cases rerun against production.
 - [x] Demo recording (2026-12-03, four minutes, recorded in ChatGPT on
       the web with Minu added as a custom MCP server and connected to the
@@ -235,3 +253,12 @@ this into "Additional Submission Context":
       the image, which the user had just approved in words.
 - [ ] At "Submit for review": the six confirmations ticked by the owner,
       and the note above pasted into "Additional Submission Context".
+
+The submission went in on 2026-12-03 and was approved with the unticked
+items above still open in this file. "Prices in ChatGPT" and "Content
+filter" describe the service itself and still apply now that the listing
+is public.
+
+The published archive is the tree of 2026-12-03. The `video-ad` skill
+changed on 2026-12-04 (voices for people in a reference picture); that
+change reaches ChatGPT only with a new version.

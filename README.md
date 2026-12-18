@@ -4,9 +4,6 @@ Generate images, video and music from a conversation. Say what you want to
 make, and the assistant finds a model on [Minu](https://minu.ai), tells you
 the price, and shows the result in the chat when you agree.
 
-> **Status:** the connector at `mcp.minu.ai` is being rolled out and is not
-> open to everyone yet. This note is removed at launch.
-
 The plugin has two parts:
 
 - the **Minu connector**, a remote MCP server at `https://mcp.minu.ai/mcp`
@@ -41,7 +38,12 @@ without the skills. In Claude,
 opens **Add custom connector** with the name and the address filled in:
 press **Continue**, then sign in with your Minu account.
 
-**ChatGPT, Cursor, Codex:** see the [setup guide](https://minu.ai/docs/mcp).
+**ChatGPT:** open
+[Minu in the plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b11398a17ac81918c3c9c478bba6688),
+choose **Connect** and sign in with your Minu account. The plugin comes
+with the same three skills.
+
+**Cursor, Codex:** see the [setup guide](https://minu.ai/docs/mcp).
 
 **With an API key**, for an agent that cannot open a browser:
 
